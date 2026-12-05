@@ -1,0 +1,4 @@
+pipeline/work/
+dist/
+__pycache__/
+*.pyc

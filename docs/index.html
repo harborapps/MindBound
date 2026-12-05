@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F1E7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16140F" media="(prefers-color-scheme: dark)">
+<meta name="description" content="One or two great ideas a day from the world's best books.">
+<title>Mindbound — great ideas from great books</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F1E7; --card:#FFFDF8; --ink:#1E1B16; --muted:#6F675B; --line:#E4DCCB;
+    --accent:#C2502D; --accent-ink:#fff; --chip:#EFE6D4; --shadow:0 1px 2px rgba(40,30,10,.06),0 8px 24px rgba(40,30,10,.07);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme=light]){ --bg:#16140F; --card:#201D17; --ink:#F1EADC; --muted:#A79E8E; --line:#332E25;
+      --accent:#E2774F; --accent-ink:#1a120c; --chip:#2B271F; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); }
+  }
+:root[data-theme=dark]{--bg:#16140F; --card:#201D17; --ink:#F1EADC; --muted:#A79E8E; --line:#332E25;
+      --accent:#E2774F; --accent-ink:#1a120c; --chip:#2B271F; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+  button{font:inherit;color:inherit;cursor:pointer}
+  .wrap{max-width:620px;margin:0 auto;padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
+  header{display:flex;align-items:baseline;justify-content:space-between;padding:8px 2px 18px}
+  .logo{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:28px;letter-spacing:-.5px}
+  .logo span{color:var(--accent)}
+  .date{color:var(--muted);font-size:13px}
+  h2.section{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:20px;margin:6px 2px 14px}
+  .sub{color:var(--muted);font-size:14px;margin:-8px 2px 16px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px 18px;margin-bottom:16px;box-shadow:var(--shadow);animation:rise .35s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){.card{animation:none}}
+  .chip{display:inline-block;background:var(--chip);color:var(--muted);font-size:12px;font-weight:500;padding:4px 10px;border-radius:999px;letter-spacing:.2px}
+  .idea{font-family:Fraunces,Georgia,serif;font-size:19px;line-height:1.55;margin:14px 0 18px;font-weight:400}
+  .ref{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:2px}
+  .ref .title{font-weight:600;font-size:16px}
+  .ref .meta{color:var(--muted);font-size:14px}
+  .actions{display:flex;gap:8px;margin-top:14px;align-items:center}
+  .buy{flex:1 1 0;min-width:0;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600;font-size:15px;padding:12px 16px;border-radius:12px;min-height:46px}
+  .icon-btn{flex:0 0 46px;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:transparent;display:inline-flex;align-items:center;justify-content:center}
+  .icon-btn svg{width:20px;height:20px}
+  .icon-btn.on{background:var(--chip);color:var(--accent)}
+  .more{width:100%;padding:14px;border-radius:14px;border:1.5px dashed var(--line);background:transparent;color:var(--muted);font-weight:500;font-size:15px}
+  .disclose{color:var(--muted);font-size:12px;text-align:center;margin:22px 8px 0;line-height:1.5}
+
+  .search{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;margin-bottom:12px}
+  .cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:none}
+  .cats::-webkit-scrollbar{display:none}
+  .cat{white-space:nowrap;border:1px solid var(--line);background:var(--card);padding:8px 13px;border-radius:999px;font-size:14px}
+  .cat.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .count{color:var(--muted);font-size:13px;margin:0 2px 12px}
+  .empty{color:var(--muted);text-align:center;padding:48px 16px;line-height:1.6}
+
+  .set-row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+  .set-row label{font-weight:600;display:block;margin-bottom:10px}
+  .seg{display:flex;gap:8px}
+  .seg button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:transparent}
+  .seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .pick{display:flex;flex-wrap:wrap;gap:8px}
+  .hint{color:var(--muted);font-size:13px;margin-top:8px}
+  .link-btn{background:none;border:none;color:var(--accent);padding:0;font-weight:500}
+
+  nav{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+  nav .in{display:flex;max-width:620px;width:100%}
+  nav button{flex:1;background:none;border:none;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);font-size:11px;font-weight:500}
+  nav button svg{width:22px;height:22px}
+  nav button.on{color:var(--accent)}
+  .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.show{opacity:1}
+  .hidden{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">Mindbound<span>.</span></div>
+    <div class="date" id="today-date"></div>
+  </header>
+
+  <section id="view-today"></section>
+  <section id="view-explore" class="hidden">
+    <h2 class="section">Explore</h2>
+    <input class="search" id="q" type="search" placeholder="Search books, authors, ideas…" autocomplete="off">
+    <div class="cats" id="explore-cats"></div>
+    <div class="count" id="explore-count"></div>
+    <div id="explore-list"></div>
+    <button class="more hidden" id="explore-more">Show more</button>
+  </section>
+  <section id="view-saved" class="hidden">
+    <h2 class="section">Saved ideas</h2>
+    <div id="saved-list"></div>
+  </section>
+  <section id="view-settings" class="hidden">
+    <h2 class="section">Settings</h2>
+    <div class="set-row">
+      <label>Ideas per day</label>
+      <div class="seg" id="set-per-day">
+        <button data-v="1">One</button><button data-v="2">Two</button>
+      </div>
+    </div>
+    <div class="set-row">
+      <label>Topics you care about</label>
+      <div class="pick" id="set-cats"></div>
+      <div class="hint">Leave all off to get ideas from every topic.</div>
+    </div>
+    <div class="set-row">
+      <label>Your history</label>
+      <div class="hint" id="set-stats"></div>
+      <div style="margin-top:10px"><button class="link-btn" id="reset-seen">Reset seen ideas</button></div>
+    </div>
+    <p class="disclose" id="lib-size"></p>
+  </section>
+
+  <p class="disclose">As an Amazon Associate, Mindbound earns from qualifying purchases. Ideas are short original summaries written to help you decide what to read next.</p>
+</div>
+
+<nav><div class="in">
+  <button data-view="today" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Today</button>
+  <button data-view="explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Explore</button>
+  <button data-view="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Saved</button>
+  <button data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</button>
+</div></nav>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== Config: set your Amazon Associates tracking ID here ===== */
+const CONFIG = {
+  AMAZON_TAG: "728jbb27041-20",          // e.g. "gistapp-20" from affiliate-program.amazon.com
+  AMAZON_DOMAIN: "www.amazon.com",
+  LIBRARY_URL: "ideas.json"          // optional big library built by pipeline/generate_ideas.py
+};
+
+/* Seed library (title, author, year, category, idea). Replaced/extended by ideas.json when present. */
+const SEED = [{"t":"Atomic Habits","a":"James Clear","y":"2018","c":"Habits","i":"You don't rise to the level of your goals; you fall to the level of your systems. Tiny habits, improved by just 1% a day, compound into remarkable results over time. The most durable change comes from shifting your identity, not chasing outcomes. Every action you take is a vote for the type of person you want to become."},{"t":"Tiny Habits","a":"BJ Fogg","y":"2019","c":"Habits","i":"Behavior happens when motivation, ability and a prompt meet at the same moment. Since motivation is unreliable, make the new habit so small it needs almost none, like flossing one tooth. Anchor it to something you already do, then celebrate instantly to wire it in. Small habits that stick naturally grow on their own."},{"t":"The Power of Habit","a":"Charles Duhigg","y":"2012","c":"Habits","i":"Every habit runs on a loop: a cue, a routine and a reward. You can rarely delete a habit, but you can keep the cue and the reward while swapping in a new routine. Some 'keystone' habits, like regular exercise, set off chain reactions that reshape other parts of life."},{"t":"The Compound Effect","a":"Darren Hardy","y":"2010","c":"Habits","i":"Small, smart choices repeated consistently over time create radical differences in results. The trouble is that early progress is invisible, so most people quit before the curve bends upward. Track the tiny daily choices you make, because what gets measured gets changed."},{"t":"The Slight Edge","a":"Jeff Olson","y":"2005","c":"Habits","i":"The simple actions that lead to success are just as easy to do as the ones that lead to failure, and just as easy not to do. Neither choice shows a result today, which is why people underrate them. Success is the sum of small disciplines practiced daily; failure is a few errors in judgment repeated every day."},{"t":"Deep Work","a":"Cal Newport","y":"2016","c":"Productivity","i":"The ability to focus without distraction on cognitively demanding tasks is becoming both rarer and more valuable. Shallow work like email feels productive but rarely creates anything new. Protect long, uninterrupted blocks for your hardest work and treat focus like a muscle you train, including by getting comfortable with boredom."},{"t":"Digital Minimalism","a":"Cal Newport","y":"2019","c":"Productivity","i":"Technology should serve your deepest values, not quietly steal your attention. Try a 30-day break from optional tech, then add back only the tools that clearly earn their place. Spend the reclaimed time on high-quality leisure and real-world conversation."},{"t":"So Good They Can't Ignore You","a":"Cal Newport","y":"2012","c":"Career","i":"'Follow your passion' is often bad advice, because passion usually follows mastery rather than leading to it. Build rare and valuable skills first; that career capital is what buys you autonomy and meaningful work. Adopt a craftsman mindset that asks what you can offer, not what the world owes you."},{"t":"Essentialism","a":"Greg McKeown","y":"2014","c":"Productivity","i":"If you don't prioritize your life, someone else will. Essentialism is the disciplined pursuit of less but better: doing only what truly matters. When a commitment isn't a clear 'yes', treat it as a 'no'. Saying no to good things is how you make room for great ones."},{"t":"Getting Things Done","a":"David Allen","y":"2001","c":"Productivity","i":"Your mind is for having ideas, not holding them. Capture every open loop in a trusted system outside your head, then decide the very next physical action for each. If something takes less than two minutes, do it now. A clear mind makes for calm, focused work."},{"t":"The ONE Thing","a":"Gary Keller & Jay Papasan","y":"2013","c":"Productivity","i":"Ask yourself: what's the one thing I can do such that, by doing it, everything else becomes easier or unnecessary? Extraordinary results come from narrowing your focus, not spreading it. Block time for that one thing first, before the day's noise arrives."},{"t":"Eat That Frog!","a":"Brian Tracy","y":"2001","c":"Productivity","i":"Your 'frog' is the biggest, most important task you're most likely to put off. Do it first thing in the morning, before anything else. Once it's done, the rest of the day feels lighter, and you build momentum instead of dread."},{"t":"Make Time","a":"Jake Knapp & John Zeratsky","y":"2018","c":"Productivity","i":"Busyness and endless feeds are the default settings of modern life, and they eat your days. Each morning, choose one 'Highlight' that would make the day feel worthwhile and give it protected time. Then add speed bumps to distraction, like logging out of apps, so focus becomes the easy path."},{"t":"Four Thousand Weeks","a":"Oliver Burkeman","y":"2021","c":"Productivity","i":"The average life lasts about four thousand weeks, and you will never get everything done. Accepting that limit is freeing, because it forces you to choose what matters instead of chasing an empty inbox. Decide in advance what to neglect, and give your full attention to the few things you keep."},{"t":"Indistractable","a":"Nir Eyal","y":"2019","c":"Productivity","i":"Distraction starts on the inside: we reach for our phones to escape discomfort like boredom or anxiety. Learn to notice that urge and sit with it briefly instead of obeying it. Plan your time around your values, then remove the outside triggers that pull you off course."},{"t":"Rework","a":"Jason Fried & David Heinemeier Hansson","y":"2010","c":"Business","i":"You don't need outside money, long meetings or a big team to build something good. Planning is guessing, so launch sooner and adjust as you learn. Constraints are an advantage, because they force simple, focused products. Underdo your competition and do fewer things better."},{"t":"Thinking, Fast and Slow","a":"Daniel Kahneman","y":"2011","c":"Psychology","i":"Your mind runs on two systems: a fast, intuitive one and a slow, deliberate one. The fast system handles most of life but is prone to predictable biases, like overconfidence and judging by how easily examples come to mind. For important decisions, slow down and deliberately question your first impression."},{"t":"Mindset","a":"Carol Dweck","y":"2006","c":"Psychology","i":"People with a fixed mindset believe ability is set at birth, so they avoid challenges that might expose weakness. People with a growth mindset see ability as something built through effort, so failure becomes information. Praising effort and strategy instead of talent helps build a growth mindset."},{"t":"Influence","a":"Robert Cialdini","y":"1984","c":"Psychology","i":"Six shortcuts drive much of human persuasion: reciprocity, commitment and consistency, social proof, liking, authority, and scarcity. They usually help us decide quickly, but they can be exploited. Recognizing them lets you persuade ethically and spot when someone is using them on you."},{"t":"Flow","a":"Mihaly Csikszentmihalyi","y":"1990","c":"Psychology","i":"Our happiest moments rarely come from passive relaxation. They come in 'flow', when we're fully absorbed in a challenge that stretches our skills just enough. Clear goals and immediate feedback make flow more likely. Design more of your days around activities that create it."},{"t":"Grit","a":"Angela Duckworth","y":"2016","c":"Psychology","i":"Talent matters, but effort counts twice: effort builds skill, and effort applied to skill creates achievement. The most successful people combine passion with long-term perseverance toward a single top goal. Grit can grow through deliberate practice, a sense of purpose, and hope."},{"t":"Drive","a":"Daniel H. Pink","y":"2009","c":"Psychology","i":"Carrots and sticks work for simple, routine tasks but can backfire on creative work. What truly motivates people is autonomy, mastery and purpose. Give people control over how they work, room to get better, and a reason that matters."},{"t":"Quiet","a":"Susan Cain","y":"2012","c":"Psychology","i":"Modern culture rewards the outgoing, but a third to half of people are introverts who recharge in solitude. Introverts often bring deep focus, careful thinking and strong listening. Instead of forcing yourself to be someone else, arrange your life so you can work in ways that suit your temperament."},{"t":"Predictably Irrational","a":"Dan Ariely","y":"2008","c":"Psychology","i":"We don't just make random mistakes; we make the same irrational mistakes in predictable ways. 'Free' offers, decoy options and arbitrary starting prices all bend our choices. Knowing these patterns helps you design better decisions for yourself."},{"t":"Nudge","a":"Richard H. Thaler & Cass R. Sunstein","y":"2008","c":"Psychology","i":"How choices are presented shapes what people pick, even when every option stays available. Defaults are especially powerful, since most people never change them. Arrange your environment so the healthy or wise option is the easiest one to take."},{"t":"The Righteous Mind","a":"Jonathan Haidt","y":"2012","c":"Psychology","i":"Moral judgments come mostly from fast intuition, and reasoning arrives afterward to justify them. People across the political spectrum weigh different moral foundations, like care, fairness, loyalty and liberty. To persuade someone, speak to their intuitions first rather than attacking their arguments."},{"t":"Freakonomics","a":"Steven D. Levitt & Stephen J. Dubner","y":"2005","c":"Psychology","i":"Incentives are the cornerstone of modern life, and understanding them explains a surprising amount of behavior. Conventional wisdom is often wrong because people mistake correlation for cause. Ask what incentives are really at play, and let the data surprise you."},{"t":"Thinking in Bets","a":"Annie Duke","y":"2018","c":"Decisions","i":"Don't judge a decision by its result alone; good choices can turn out badly through luck, and bad ones can get lucky. Treat decisions as bets made under uncertainty. Ask 'how sure am I?' and update your beliefs as new information arrives."},{"t":"Antifragile","a":"Nassim Nicholas Taleb","y":"2012","c":"Decisions","i":"Some things are fragile and break under stress, some are robust and resist it, and some are antifragile and get stronger from it. Muscles, healthy economies and good careers grow through shocks. Build options and small exposures to stress, and avoid the hidden fragility of trying to remove all volatility."},{"t":"The Black Swan","a":"Nassim Nicholas Taleb","y":"2007","c":"Decisions","i":"Rare, unpredictable events with huge impact shape history far more than ordinary ones. After the fact, we invent stories that make them seem predictable. Instead of trying to forecast them, position yourself to survive bad surprises and benefit from good ones."},{"t":"Principles","a":"Ray Dalio","y":"2017","c":"Decisions","i":"Pain plus reflection equals progress. Write down the principles you learn from your mistakes so you can make better decisions consistently. Seek out people who see things differently, practice radical transparency, and let the best ideas win rather than the highest rank."},{"t":"Thinking in Systems","a":"Donella H. Meadows","y":"2008","c":"Decisions","i":"A system is more than its parts; its behavior comes from feedback loops, delays and the stocks that build up over time. Pushing on obvious symptoms often fails or backfires. Look for leverage points, like changing a system's goals or information flows, to create lasting change."},{"t":"The Checklist Manifesto","a":"Atul Gawande","y":"2009","c":"Decisions","i":"Most failures in complex work come not from ignorance but from not applying what we already know. Simple checklists catch routine errors that even experts make under pressure. A good checklist is short, focused on the killer steps, and encourages teams to speak up."},{"t":"Man's Search for Meaning","a":"Viktor E. Frankl","y":"1946","c":"Philosophy","i":"Even in the worst circumstances, you keep one freedom: choosing your attitude toward what happens to you. Frankl, who survived Nazi concentration camps, saw that people with a reason to live endured far better. Meaning comes from purposeful work, love, and the courage to face unavoidable suffering."},{"t":"Meditations","a":"Marcus Aurelius","y":"c. 180 AD","c":"Philosophy","i":"Focus only on what is within your control: your judgments, choices and actions. Events themselves do not disturb us; our opinions about them do. Each morning, expect difficult people and respond with patience. Life is short, so act well now."},{"t":"Letters from a Stoic","a":"Seneca","y":"c. 65 AD","c":"Philosophy","i":"We suffer more in imagination than in reality, so don't borrow tomorrow's worries. Time is the one thing truly ours, yet we give it away freely. Occasionally practice living with very little, so the fear of losing comfort loses its grip on you."},{"t":"The Obstacle Is the Way","a":"Ryan Holiday","y":"2014","c":"Philosophy","i":"The obstacle in your path can become the path itself. Control your perception, take deliberate action, and accept what you can't change. Every setback is a chance to practice patience, creativity or courage, and that practice is what makes you stronger."},{"t":"Ego Is the Enemy","a":"Ryan Holiday","y":"2016","c":"Philosophy","i":"Ego is the unhealthy belief in our own importance, and it sabotages us at every stage. When aspiring, it makes us talk instead of work; when successful, it makes us stop learning; when failing, it makes recovery harder. Stay a student, stay humble, and let the work speak."},{"t":"The Courage to Be Disliked","a":"Ichiro Kishimi & Fumitake Koga","y":"2013","c":"Philosophy","i":"Drawing on Alfred Adler, the book argues that your past does not determine your present; what you do with it does. Many problems come from trying to win other people's approval. Separate your tasks from theirs: how others judge you is their task, not yours. Freedom requires the courage to be disliked."},{"t":"The Power of Now","a":"Eckhart Tolle","y":"1997","c":"Philosophy","i":"Most suffering comes from living in the past or the future inside our heads. You are not your thoughts; you can watch them without being pulled along. Bringing full attention to the present moment quiets the mind and reveals a deeper peace."},{"t":"The Four Agreements","a":"Don Miguel Ruiz","y":"1997","c":"Philosophy","i":"Four simple commitments can transform your life: be impeccable with your word, don't take anything personally, don't make assumptions, and always do your best. What others say reflects their reality, not yours. Your best will vary day to day, and that's fine."},{"t":"Tao Te Ching","a":"Laozi","y":"c. 4th century BC","c":"Philosophy","i":"Water is soft and yielding, yet it wears away the hardest stone. Strength often comes from flexibility, humility and not forcing outcomes. The wise lead by example and let things unfold naturally, achieving more by striving less."},{"t":"Walden","a":"Henry David Thoreau","y":"1854","c":"Philosophy","i":"Thoreau went to live simply in the woods to see what life really requires. He found that most people trade their time for things they don't need. The cost of something is the amount of life you exchange for it. Simplify, and you'll have room to live deliberately."},{"t":"Siddhartha","a":"Hermann Hesse","y":"1922","c":"Classics","i":"A young man leaves his comfortable life searching for enlightenment through teachers, pleasure and wealth. None of them give him the answer. Wisdom, he discovers, can't be taught; it must be lived and experienced firsthand. In the end he learns most simply by listening to a river."},{"t":"The Art of War","a":"Sun Tzu","y":"c. 5th century BC","c":"Strategy","i":"The greatest victory is the one won without fighting. Know yourself and know your opponent, and you need not fear the outcome of a hundred battles. Win by strategy, timing and preparation rather than brute force, and attack where the other side is unprepared."},{"t":"The Prince","a":"Niccolò Machiavelli","y":"1532","c":"Strategy","i":"Machiavelli argued that leaders should be judged by results, not intentions. A ruler must adapt to circumstances, being lion-like when strength is needed and fox-like when cunning is. He concluded that if you can't be both loved and feared, being feared is safer, but never hated."},{"t":"The 7 Habits of Highly Effective People","a":"Stephen R. Covey","y":"1989","c":"Habits","i":"Effectiveness starts on the inside: be proactive, begin with the end in mind, and put first things first. Then build relationships by thinking win-win, seeking first to understand before being understood, and creating synergy. Finally, 'sharpen the saw' by renewing your body, mind, heart and spirit."},{"t":"How to Win Friends and Influence People","a":"Dale Carnegie","y":"1936","c":"Relationships","i":"People are driven by emotion and the desire to feel important. Be genuinely interested in others, remember their names, and let them do most of the talking. Avoid criticism and arguments, which only make people defensive. Give honest appreciation, and people will want to cooperate with you."},{"t":"Never Split the Difference","a":"Chris Voss","y":"2016","c":"Relationships","i":"A former FBI hostage negotiator argues that negotiation is about emotion, not pure logic. Use tactical empathy: label the other person's feelings and mirror their last few words to keep them talking. Ask calibrated 'how' and 'what' questions that make them solve your problem. Getting a 'that's right' beats getting a hollow 'yes'."},{"t":"Crucial Conversations","a":"Kerry Patterson, Joseph Grenny, Ron McMillan & Al Switzler","y":"2002","c":"Relationships","i":"When stakes are high, opinions differ and emotions run strong, most people go silent or turn aggressive. The key is making it safe to talk by showing respect and a shared purpose. Start with your facts, tell your story tentatively, and invite the other person's view."},{"t":"Nonviolent Communication","a":"Marshall B. Rosenberg","y":"1999","c":"Relationships","i":"Conflict softens when you separate observations from judgments. Describe what you saw, name how you feel, state the need behind the feeling, and make a clear, specific request. Listening for the needs behind others' words turns blame into understanding."},{"t":"Attached","a":"Amir Levine & Rachel S. F. Heller","y":"2010","c":"Relationships","i":"People tend to show one of three attachment styles in relationships: secure, anxious or avoidant. Anxious and avoidant partners often trigger each other in a painful cycle. Knowing your style, and choosing partners who can meet your needs, makes relationships far more stable."},{"t":"The 5 Love Languages","a":"Gary Chapman","y":"1992","c":"Relationships","i":"People give and receive love in different ways: words of affirmation, quality time, gifts, acts of service and physical touch. Couples often express love in their own language and miss what their partner needs. Learn your partner's primary language and speak it on purpose."},{"t":"Models","a":"Mark Manson","y":"2011","c":"Relationships","i":"Attraction comes from being genuine and emotionally honest, not from tricks or lines. Live a life you're excited about, and be willing to show your intentions even if it risks rejection. Being polarizing is fine; the goal is to attract the right people, not everyone."},{"t":"Radical Candor","a":"Kim Scott","y":"2017","c":"Leadership","i":"Great bosses care personally and challenge directly at the same time. Caring without challenging becomes 'ruinous empathy', while challenging without caring is obnoxious aggression. Give praise and criticism quickly, specifically and in person, and ask for feedback first."},{"t":"Extreme Ownership","a":"Jocko Willink & Leif Babin","y":"2015","c":"Leadership","i":"Two Navy SEAL officers argue that leaders own everything in their world, including the mistakes. Blaming others or circumstances prevents improvement. Keep plans simple, prioritize and execute, and make sure everyone understands why the mission matters."},{"t":"Start with Why","a":"Simon Sinek","y":"2009","c":"Leadership","i":"Most organizations explain what they do, then how, and rarely why. Inspiring leaders reverse the order and begin with purpose. People don't buy what you do; they buy why you do it, so make your belief clear and let your actions prove it."},{"t":"Good to Great","a":"Jim Collins","y":"2001","c":"Business","i":"Companies that leap from good to great are led by humble but fiercely determined leaders. They get the right people on the bus before deciding where to drive it. They face brutal facts while keeping faith they'll prevail, and focus on the one thing they can be best in the world at."},{"t":"The Hard Thing About Hard Things","a":"Ben Horowitz","y":"2014","c":"Business","i":"There's no recipe for the hardest moments of running a company, like layoffs or near-collapse. A leader's job is to face the struggle honestly and keep moving rather than look for an easy answer. Tell your team the truth, focus on the road ahead, and take care of your people."},{"t":"The Lean Startup","a":"Eric Ries","y":"2011","c":"Business","i":"Most startups fail because they build something nobody wants. Instead of a long secret build, launch a minimum viable product and learn from real customers. Run the build-measure-learn loop quickly, and be willing to pivot when the data says you're wrong."},{"t":"Zero to One","a":"Peter Thiel","y":"2014","c":"Business","i":"Copying what works takes the world from 1 to n, but true innovation goes from 0 to 1 by creating something new. Competition destroys profits, so aim for a monopoly in a small market you can dominate, then expand. Ask: what important truth do very few people agree with you on?"},{"t":"The Innovator's Dilemma","a":"Clayton M. Christensen","y":"1997","c":"Business","i":"Well-run companies often fail precisely because they listen to their best customers. Disruptive technologies start out cheaper and worse, serving small markets leaders ignore. By the time they improve enough to matter, it's too late to catch up. Protect small teams free to chase the disruptive bet."},{"t":"Blue Ocean Strategy","a":"W. Chan Kim & Renée Mauborgne","y":"2005","c":"Business","i":"Most companies fight in crowded 'red oceans', competing on the same features and price. Instead, create uncontested 'blue oceans' by offering something different that makes competition irrelevant. Eliminate and reduce what the industry overvalues, and raise and create what it has never offered."},{"t":"$100M Offers","a":"Alex Hormozi","y":"2021","c":"Business","i":"Make an offer so good people feel stupid saying no. Value rises with the dream outcome and the buyer's belief it will work, and falls with the time and effort it takes. Solve every obstacle a buyer might face, then bundle, guarantee and name the offer so it stands apart from commodities."},{"t":"The E-Myth","a":"Michael E. Gerber","y":"1986","c":"Business","i":"Most small businesses are started by technicians who are good at a craft, not at running a business. Working in your business is not the same as working on it. Build systems that make results repeatable without you, as if you were going to franchise it."},{"t":"Company of One","a":"Paul Jarvis","y":"2019","c":"Business","i":"Growth isn't always the goal; staying small can be a deliberate strategy. A company of one questions every expansion and only grows when it makes the business better, not just bigger. Focus on profit, autonomy and loyal customers instead of scale."},{"t":"Shoe Dog","a":"Phil Knight","y":"2016","c":"Business","i":"Nike's founder started by selling imported running shoes from the trunk of his car. For years the company lived on the edge of bankruptcy, saved by stubborn belief and a loyal team. The lesson: don't stop, chase something you love, and let the journey be the reward."},{"t":"Steve Jobs","a":"Walter Isaacson","y":"2011","c":"Business","i":"Jobs combined a love of the humanities with technology, insisting products be beautiful and simple inside and out. He was demanding and often difficult, but relentless focus let Apple do a few things brilliantly. Saying no to a thousand good ideas was central to his success."},{"t":"The Psychology of Money","a":"Morgan Housel","y":"2020","c":"Money","i":"Doing well with money depends more on behavior than intelligence. Wealth is what you don't see: the cars not bought and the money not spent. Compounding rewards patience, so the most powerful financial move is to stay in the game long enough. Aim for 'enough', and avoid risking what you have for what you don't need."},{"t":"Rich Dad Poor Dad","a":"Robert T. Kiyosaki","y":"1997","c":"Money","i":"The rich don't work for money; they make money work for them. Assets put money in your pocket, while liabilities take it out, and a home you live in may be closer to a liability. Build financial literacy and buy income-producing assets instead of just earning a higher salary."},{"t":"The Intelligent Investor","a":"Benjamin Graham","y":"1949","c":"Money","i":"Imagine the market as a moody partner, Mr. Market, who offers wildly different prices daily. You don't have to accept his mood; use it to buy when prices are low. Always demand a margin of safety between price and value, and know whether you're investing or speculating."},{"t":"The Little Book of Common Sense Investing","a":"John C. Bogle","y":"2007","c":"Money","i":"Most active fund managers fail to beat the market after fees. Low-cost index funds let you own the whole market and keep more of its returns. Costs compound just like returns, so minimize them, diversify broadly, and hold for the long run."},{"t":"The Millionaire Next Door","a":"Thomas J. Stanley & William D. Danko","y":"1996","c":"Money","i":"Most millionaires don't look rich; they live below their means in ordinary homes and drive used cars. High spending often masks low net worth. Wealth is built quietly through frugality, budgeting and investing, not flashy income."},{"t":"Your Money or Your Life","a":"Vicki Robin & Joe Dominguez","y":"1992","c":"Money","i":"Money is something you trade your life energy for. Calculate your real hourly wage after work costs, then ask whether each purchase is worth the hours. Track every dollar, and aim for financial independence where investment income covers your needs."},{"t":"The Richest Man in Babylon","a":"George S. Clason","y":"1926","c":"Money","i":"Through parables set in ancient Babylon, the book teaches timeless rules of money. Pay yourself first by saving at least a tenth of what you earn. Put that money to work, avoid risky schemes, and seek advice from people experienced with money."},{"t":"Think and Grow Rich","a":"Napoleon Hill","y":"1937","c":"Money","i":"Achievement begins with a definite purpose and a burning desire. Write down exactly what you want and your plan to get it, and review it daily. Surround yourself with a 'mastermind' of people who push you forward, and persist through setbacks."},{"t":"The Almanack of Naval Ravikant","a":"Eric Jorgenson","y":"2020","c":"Money","i":"Seek wealth, not money or status: wealth is assets that earn while you sleep. Build specific knowledge that can't easily be trained, and apply leverage through code, media or capital. Happiness, meanwhile, is a skill you can practice, mostly by wanting less and being present."},{"t":"Poor Charlie's Almanack","a":"Charles T. Munger (ed. Peter D. Kaufman)","y":"2005","c":"Decisions","i":"Charlie Munger urged building a 'latticework' of mental models from many disciplines rather than relying on one. Often it's smarter to invert a problem and ask how to fail, then avoid that. Stay within your circle of competence, and remember that avoiding stupidity beats trying to be brilliant."},{"t":"The 4-Hour Workweek","a":"Timothy Ferriss","y":"2007","c":"Career","i":"Don't wait for retirement to live the life you want. Eliminate low-value work, automate income where possible, and use the 80/20 rule to find the few tasks that drive most results. Take 'mini-retirements' throughout life instead of deferring everything to the end."},{"t":"Range","a":"David Epstein","y":"2019","c":"Learning","i":"Early specialization works in rule-bound fields like chess, but most of life is messy and unpredictable. Generalists who sample widely often find the right fit later and excel by connecting ideas across fields. Don't feel behind for exploring; breadth is a strength."},{"t":"Peak","a":"Anders Ericsson & Robert Pool","y":"2016","c":"Learning","i":"Experts aren't born; they're built through deliberate practice. That means working at the edge of your ability with specific goals, full focus and immediate feedback. Simply repeating what you already know leads to a plateau, not mastery."},{"t":"Outliers","a":"Malcolm Gladwell","y":"2008","c":"Learning","i":"Success isn't just about individual talent; it depends on opportunity, timing and culture. Many top performers benefited from hidden advantages like birth dates or access to rare practice time. Mastery often takes something like 10,000 hours of practice, but someone has to give you the chance to put them in."},{"t":"Ultralearning","a":"Scott H. Young","y":"2019","c":"Learning","i":"You can learn hard skills fast through aggressive, self-directed projects. Practice the skill directly in the situation where you'll use it, test yourself constantly, and seek feedback. Drilling your weakest parts and retrieving knowledge from memory beats passive review."},{"t":"Make It Stick","a":"Peter C. Brown, Henry L. Roediger III & Mark A. McDaniel","y":"2014","c":"Learning","i":"Rereading and highlighting feel productive but create an illusion of mastery. Real learning comes from retrieval practice: testing yourself and pulling knowledge out of memory. Space out your practice and mix different topics; the effort it takes is what makes learning last."},{"t":"How to Read a Book","a":"Mortimer J. Adler","y":"1940","c":"Learning","i":"Reading has levels, from basic understanding to comparing many books on one subject. Before reading closely, skim to grasp a book's structure and argument. Then read actively: ask questions, mark the text, and decide whether you agree and why."},{"t":"Building a Second Brain","a":"Tiago Forte","y":"2022","c":"Learning","i":"Your brain is for creating ideas, not storing them, so capture valuable insights in a digital notes system. Organize notes by actionable projects rather than topics. Distill them progressively to their essence, and use them to express new work."},{"t":"The War of Art","a":"Steven Pressfield","y":"2002","c":"Creativity","i":"An invisible force called Resistance shows up whenever you try to do meaningful creative work, through procrastination, fear and self-doubt. The more important the work, the stronger the Resistance. Beat it by turning pro: show up every day and do the work, regardless of mood."},{"t":"Steal Like an Artist","a":"Austin Kleon","y":"2012","c":"Creativity","i":"Nothing is completely original; all creative work builds on what came before. Collect ideas from many influences and remix them into something your own. Start making things before you feel ready, and keep a steady, boring routine so you can be wild in your work."},{"t":"Show Your Work!","a":"Austin Kleon","y":"2014","c":"Creativity","i":"You don't have to be a genius to be discovered; you have to be findable. Share your process, not just finished products, a little every day. Teach what you know and be generous, and people with similar interests will find you."},{"t":"Bird by Bird","a":"Anne Lamott","y":"1994","c":"Creativity","i":"Big projects become manageable when you tackle them one small piece at a time, bird by bird. Give yourself permission to write terrible first drafts, since that's how good drafts are born. Perfectionism is the voice of the oppressor and keeps you from doing the work."},{"t":"On Writing","a":"Stephen King","y":"2000","c":"Creativity","i":"To be a writer, you must read a lot and write a lot; there's no shortcut. Write the first draft with the door closed, for yourself, then revise with the door open. Cut needless words and adverbs, and tell the truth of your story."},{"t":"Made to Stick","a":"Chip Heath & Dan Heath","y":"2007","c":"Communication","i":"Ideas that stick share six traits: they are simple, unexpected, concrete, credible, emotional and told as stories. The 'curse of knowledge' makes experts forget what it's like not to know, so they speak abstractly. Ground your message in vivid, concrete examples."},{"t":"Contagious","a":"Jonah Berger","y":"2013","c":"Communication","i":"Things catch on because people share them, and sharing follows patterns. People share what makes them look good, what's triggered by their environment, what stirs strong emotion, what's publicly visible, what's practically useful, and what's wrapped in a story. Design messages with those drivers in mind."},{"t":"Hooked","a":"Nir Eyal","y":"2014","c":"Business","i":"Habit-forming products follow a loop: a trigger, an action, a variable reward and an investment. Over time, internal triggers like boredom replace outside prompts. Builders should use this power ethically, making products that genuinely improve users' lives."},{"t":"Switch","a":"Chip Heath & Dan Heath","y":"2010","c":"Psychology","i":"Change is hard because our rational mind (the rider) and emotional mind (the elephant) often disagree. To make change happen, give the rider clear direction, motivate the elephant with feeling, and shape the path so the change is easier. Look for 'bright spots' that already work and copy them."},{"t":"The Design of Everyday Things","a":"Don Norman","y":"1988","c":"Creativity","i":"When people struggle with a door or device, the fault usually lies in the design, not the user. Good design makes the right action obvious through visible cues and clear feedback. Design for real human behavior and errors, not ideal users."},{"t":"Can't Hurt Me","a":"David Goggins","y":"2018","c":"Mindset","i":"Most people quit when they're only at about 40% of their real capacity. Callus your mind by doing hard things on purpose, especially the ones you dread. Hold yourself accountable without excuses, and remember past victories when you want to stop."},{"t":"The Subtle Art of Not Giving a F*ck","a":"Mark Manson","y":"2016","c":"Mindset","i":"You have limited energy to care, so choose carefully what deserves it. Chasing constant positivity is itself a negative experience; accepting pain is part of growth. Take responsibility for your problems, even ones that aren't your fault, and choose better values to measure yourself by."},{"t":"The Gifts of Imperfection","a":"Brené Brown","y":"2010","c":"Mindset","i":"Wholehearted living starts with believing you are worthy of love and belonging right now, not after you fix yourself. Perfectionism is a shield against shame that weighs us down. Practice self-compassion, authenticity and gratitude, and let go of who you think you're supposed to be."},{"t":"Daring Greatly","a":"Brené Brown","y":"2012","c":"Mindset","i":"Vulnerability isn't weakness; it's the birthplace of love, belonging, creativity and courage. Fear of shame makes us armor up and hold back. Real connection and growth come from being willing to show up and be seen, even without guarantees."},{"t":"Feeling Good","a":"David D. Burns","y":"1980","c":"Mindset","i":"Feelings follow thoughts, and depressed moods are often driven by distorted thinking like all-or-nothing judgments or jumping to conclusions. Write down your negative thoughts, name the distortions, and replace them with more balanced ones. This core technique of cognitive therapy can be practiced on your own."},{"t":"The Mountain Is You","a":"Brianna Wiest","y":"2020","c":"Mindset","i":"Self-sabotage is often a way of meeting a hidden need, like staying safe or avoiding failure. Instead of fighting the behavior, uncover what it's protecting you from. Meet that need in a healthier way, and the mountain you face becomes the path to who you're meant to be."},{"t":"Lost Connections","a":"Johann Hari","y":"2018","c":"Mindset","i":"Depression and anxiety are often linked to unmet human needs, not just brain chemistry. People need meaningful work, connection with others, a sense of the future and contact with nature. Reconnecting with those sources of meaning can be as important as any other treatment."},{"t":"Stolen Focus","a":"Johann Hari","y":"2022","c":"Productivity","i":"Our collapsing attention isn't just a personal failing; it's shaped by technology designed to grab it, stress, poor sleep and constant switching. Multitasking is a myth that costs time and quality. Protect your focus individually, but also recognize the bigger forces that need changing."},{"t":"Why We Sleep","a":"Matthew Walker","y":"2017","c":"Health","i":"Sleep is one of the most powerful tools for health, memory and mood. Regularly getting too little is linked to serious health risks. Keep a consistent schedule, a cool and dark room, and limit caffeine and alcohol to protect your sleep."},{"t":"Outlive","a":"Peter Attia","y":"2023","c":"Health","i":"Modern medicine is good at treating disease late but weak at preventing it. Attia argues for 'Medicine 3.0', which acts early against heart disease, cancer, neurodegeneration and metabolic disease. Exercise, especially strength and cardio fitness, is the most powerful longevity tool you have."},{"t":"Born to Run","a":"Christopher McDougall","y":"2009","c":"Health","i":"Humans may have evolved as endurance runners, built to chase prey over long distances. The Tarahumara people of Mexico run huge distances joyfully with simple sandals and few injuries. Running with good form, for the love of it, may be part of what we were made for."},{"t":"The Body Keeps the Score","a":"Bessel van der Kolk","y":"2014","c":"Health","i":"Trauma isn't only a memory; it can reshape the brain and body, leaving people stuck in survival mode. Talking alone may not resolve it. Approaches that involve the body, like yoga, movement and rhythm, along with therapies such as EMDR, can help people feel safe in themselves again."},{"t":"Sapiens","a":"Yuval Noah Harari","y":"2011","c":"Science & History","i":"Humans came to dominate the planet largely through our ability to believe in shared stories. Money, nations, religions and companies exist because millions of people agree they do. These collective fictions let strangers cooperate in huge numbers, which no other species can do."},{"t":"Homo Deus","a":"Yuval Noah Harari","y":"2015","c":"Science & History","i":"Having largely tamed famine, plague and war, humanity may now pursue immortality, happiness and god-like powers. Data and algorithms could come to know us better than we know ourselves. Harari warns that this could shift authority from humans to machines."},{"t":"Guns, Germs, and Steel","a":"Jared Diamond","y":"1997","c":"Science & History","i":"Why did some societies conquer others? Diamond argues that geography, not people's abilities, explains it. Regions with domesticable plants and animals and east-west continents spread farming faster, leading to dense populations, technology and immunity to germs."},{"t":"Factfulness","a":"Hans Rosling","y":"2018","c":"Science & History","i":"Most people think the world is worse than it is, and many trends like poverty and child mortality have improved dramatically. Our instincts for drama, fear and generalizations distort how we see it. Check the data before believing the dramatic story."},{"t":"A Brief History of Time","a":"Stephen Hawking","y":"1988","c":"Science & History","i":"The universe began in a Big Bang and has been expanding ever since. Black holes are regions where gravity is so strong that not even light escapes, yet they slowly emit radiation. Hawking's goal was a complete theory explaining why the universe is as it is."},{"t":"The Selfish Gene","a":"Richard Dawkins","y":"1976","c":"Science & History","i":"Evolution is best understood from the gene's point of view: bodies are vehicles that genes build to copy themselves. 'Selfish' genes can still produce cooperative and altruistic animals when helping relatives or allies spreads those genes. Dawkins also coined 'meme' for ideas that spread like genes."},{"t":"The Structure of Scientific Revolutions","a":"Thomas S. Kuhn","y":"1962","c":"Science & History","i":"Science doesn't progress in a steady line. It works within a dominant 'paradigm' until anomalies pile up and a crisis sparks a revolution. The new paradigm doesn't just add facts; it changes how scientists see the world."},{"t":"Silent Spring","a":"Rachel Carson","y":"1962","c":"Science & History","i":"Carson showed how widespread pesticides like DDT poisoned birds, fish and ecosystems far beyond their targets. Chemicals moved up food chains and built up in living things. Her book helped launch the modern environmental movement and raised the question of humanity's power over nature."},{"t":"Educated","a":"Tara Westover","y":"2018","c":"Memoir","i":"Raised in a survivalist family in Idaho without schooling, Westover taught herself enough to enter college and eventually earn a PhD from Cambridge. Education gave her not just knowledge but a new way of seeing her past. The cost was painful distance from her family."},{"t":"When Breath Becomes Air","a":"Paul Kalanithi","y":"2016","c":"Memoir","i":"A young neurosurgeon, diagnosed with terminal cancer, reflects on what makes life meaningful when time is short. He moves from doctor to patient while still seeking purpose in work and family. Facing death, he suggests, can show us how to live."},{"t":"Tuesdays with Morrie","a":"Mitch Albom","y":"1997","c":"Memoir","i":"A former student visits his dying professor every Tuesday for life lessons. Morrie teaches that love, relationships and meaningful work matter more than money or status. Once you learn how to die, you learn how to live."},{"t":"1984","a":"George Orwell","y":"1949","c":"Classics","i":"In a society of total surveillance, the Party controls not just actions but language and memory. By shrinking vocabulary and rewriting history, it makes rebellious thought impossible to express. The novel warns how power can corrupt truth itself."},{"t":"Animal Farm","a":"George Orwell","y":"1945","c":"Classics","i":"Farm animals overthrow their human owner to build a society of equals. Gradually the pigs seize power and become just like the tyrants they replaced. The fable shows how revolutionary ideals can be twisted by those who gain control."},{"t":"Brave New World","a":"Aldous Huxley","y":"1932","c":"Classics","i":"Huxley imagined a future controlled not by fear but by pleasure, consumption and distraction. People are engineered and conditioned to be content, and a drug called soma numbs any discomfort. The danger, he suggests, may be losing freedom to the things we love."},{"t":"The Alchemist","a":"Paulo Coelho","y":"1988","c":"Classics","i":"A shepherd boy follows a recurring dream across the desert in search of treasure. Along the way he learns to listen to his heart and read the signs around him. When you truly pursue your 'Personal Legend', the journey itself changes you, and the treasure may be closer than you think."},{"t":"To Kill a Mockingbird","a":"Harper Lee","y":"1960","c":"Classics","i":"Through the eyes of a child in the 1930s American South, the novel follows her father defending a Black man wrongly accused. Atticus teaches that you never really understand someone until you consider things from their point of view. Doing right is courage, even when you know you'll lose."},{"t":"Frankenstein","a":"Mary Shelley","y":"1818","c":"Classics","i":"A scientist creates life, then abandons his creation in horror. Rejected by everyone, the creature becomes what he is treated as. Shelley explores the responsibility creators have for what they make, and how cruelty can make a monster."},{"t":"The Great Gatsby","a":"F. Scott Fitzgerald","y":"1925","c":"Classics","i":"Jay Gatsby builds a glittering fortune to win back a lost love. But money can't recapture the past or buy acceptance. The novel shows the emptiness behind the American Dream when it becomes a chase for wealth and status."},{"t":"Crime and Punishment","a":"Fyodor Dostoevsky","y":"1866","c":"Classics","i":"A poor student convinces himself that extraordinary people may break moral laws for a greater good, and commits a murder. Guilt and paranoia consume him far more than any police pursuit. Redemption comes only through confession, suffering and love."},{"t":"The Old Man and the Sea","a":"Ernest Hemingway","y":"1952","c":"Classics","i":"An aging fisherman battles a giant marlin for days, then loses it to sharks on the way home. Though he returns with only a skeleton, his struggle shows unbreakable dignity. A person can be destroyed, Hemingway suggests, but not defeated."}];
+
+/* ---------- storage (safe) ---------- */
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem("mindbound:"+k); return v==null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem("mindbound:"+k, JSON.stringify(v)); }catch(e){} }
+};
+let state = {
+  perDay: store.get("perDay", 2),
+  cats: store.get("cats", []),
+  saved: store.get("saved", []),          // ids
+  seen: store.get("seen", []),            // ids
+  daily: store.get("daily", null),        // {date, ids:[]}
+};
+const save = k => store.set(k, state[k]);
+
+/* ---------- library ---------- */
+let LIB = [];
+const idOf = b => (b.t + "|" + b.a).toLowerCase();
+function setLibrary(list){
+  const map = new Map();
+  for (const b of list){ if (b && b.t && b.i) map.set(idOf(b), b); }
+  LIB = [...map.values()].map(b => ({...b, id: idOf(b)}));
+  BY_ID = new Map(LIB.map(b => [b.id, b]));
+  CATS = [...new Set(LIB.map(b => b.c).filter(Boolean))].sort();
+}
+let BY_ID = new Map(), CATS = [];
+setLibrary(SEED);
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const todayKey = () => { const d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+function amazonUrl(b){
+  const tag = encodeURIComponent(CONFIG.AMAZON_TAG);
+  if (b.isbn && /^[0-9X]{10}$/.test(b.isbn)) return `https://${CONFIG.AMAZON_DOMAIN}/dp/${b.isbn}?tag=${tag}`;
+  const q = encodeURIComponent(`${b.t} ${b.a.split(/[,&(]/)[0].trim()}`);
+  return `https://${CONFIG.AMAZON_DOMAIN}/s?k=${q}&i=stripbooks&tag=${tag}`;
+}
+function yearLabel(y){ return /^-?\d+$/.test(String(y)) ? String(y) : String(y); }
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("show"),1600); }
+
+const ICON_SAVE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
+const ICON_SAVED = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
+const ICON_SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
+
+function cardHTML(b){
+  const on = state.saved.includes(b.id);
+  return `<article class="card" data-id="${esc(b.id)}">
+    <span class="chip">${esc(b.c || "Ideas")}</span>
+    <p class="idea">${esc(b.i)}</p>
+    <div class="ref">
+      <div class="title">${esc(b.t)}</div>
+      <div class="meta">${esc(b.a)} · ${esc(yearLabel(b.y))}</div>
+    </div>
+    <div class="actions">
+      <a class="buy" href="${esc(amazonUrl(b))}" target="_blank" rel="sponsored noopener">Get the book on Amazon</a>
+      <button class="icon-btn ${on?"on":""}" data-act="save" aria-label="${on?"Unsave":"Save"} idea">${on?ICON_SAVED:ICON_SAVE}</button>
+      <button class="icon-btn" data-act="share" aria-label="Share idea">${ICON_SHARE}</button>
+    </div>
+  </article>`;
+}
+
+/* ---------- picking ---------- */
+function pool(){
+  let p = state.cats.length ? LIB.filter(b => state.cats.includes(b.c)) : LIB;
+  if (!p.length) p = LIB;
+  const seen = new Set(state.seen);
+  let fresh = p.filter(b => !seen.has(b.id));
+  if (!fresh.length){ // everything seen in this pool: start a new cycle
+    const ids = new Set(p.map(b => b.id));
+    state.seen = state.seen.filter(id => !ids.has(id)); save("seen");
+    fresh = p;
+  }
+  return fresh;
+}
+function pickOne(exclude){
+  const p = pool().filter(b => !exclude.includes(b.id));
+  if (!p.length) return null;
+  return p[Math.floor(Math.random() * p.length)];
+}
+function markSeen(id){ if (!state.seen.includes(id)){ state.seen.push(id); save("seen"); } }
+
+function ensureDaily(){
+  const key = todayKey();
+  const valid = state.daily && state.daily.date === key && state.daily.ids.every(id => BY_ID.has(id));
+  if (!valid){
+    const ids = [];
+    for (let n = 0; n < state.perDay; n++){ const b = pickOne(ids); if (b){ ids.push(b.id); markSeen(b.id); } }
+    state.daily = { date: key, ids }; save("daily");
+  }
+  // honour a changed perDay setting
+  while (state.daily.ids.length < state.perDay){ const b = pickOne(state.daily.ids); if(!b) break; state.daily.ids.push(b.id); markSeen(b.id); save("daily"); }
+}
+
+/* ---------- views ---------- */
+function renderToday(){
+  ensureDaily();
+  const shown = state.daily.ids.map(id => BY_ID.get(id)).filter(Boolean);
+  const n = shown.length;
+  $("#view-today").innerHTML =
+    `<h2 class="section">Today's ${n === 1 ? "idea" : "ideas"}</h2>
+     <p class="sub">${n === 1 ? "One great idea" : "Great ideas"} from a book worth knowing — a few sentences, a minute to read.</p>
+     ${shown.map(cardHTML).join("")}
+     <button class="more" id="one-more">Show me another idea</button>`;
+  $("#one-more").onclick = () => {
+    const b = pickOne(state.daily.ids);
+    if (!b) return toast("You've seen them all — nice.");
+    state.daily.ids.push(b.id); markSeen(b.id); save("daily");
+    $("#one-more").insertAdjacentHTML("beforebegin", cardHTML(b));
+    document.querySelector(`.card[data-id="${CSS.escape(b.id)}"]`).scrollIntoView({behavior:"smooth", block:"start"});
+  };
+}
+
+let exploreCat = "All", exploreLimit = 30;
+function renderExplore(){
+  $("#explore-cats").innerHTML = ["All", ...CATS].map(c => `<button class="cat ${c===exploreCat?"on":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+  const q = $("#q").value.trim().toLowerCase();
+  let list = LIB;
+  if (exploreCat !== "All") list = list.filter(b => b.c === exploreCat);
+  if (q) list = list.filter(b => (b.t+" "+b.a+" "+b.i).toLowerCase().includes(q));
+  $("#explore-count").textContent = `${list.length.toLocaleString()} ${list.length===1?"book":"books"}`;
+  $("#explore-list").innerHTML = list.length ? list.slice(0, exploreLimit).map(cardHTML).join("") : `<div class="empty">No books match that yet.</div>`;
+  $("#explore-more").classList.toggle("hidden", list.length <= exploreLimit);
+}
+function renderSaved(){
+  const list = state.saved.map(id => BY_ID.get(id)).filter(Boolean).reverse();
+  $("#saved-list").innerHTML = list.length ? list.map(cardHTML).join("") :
+    `<div class="empty">Nothing saved yet.<br>Tap the bookmark on any idea to keep it here.</div>`;
+}
+function renderSettings(){
+  document.querySelectorAll("#set-per-day button").forEach(b => b.classList.toggle("on", +b.dataset.v === state.perDay));
+  $("#set-cats").innerHTML = CATS.map(c => `<button class="cat ${state.cats.includes(c)?"on":""}" data-pick="${esc(c)}">${esc(c)}</button>`).join("");
+  $("#set-stats").textContent = `You've seen ${state.seen.length.toLocaleString()} ideas and saved ${state.saved.length.toLocaleString()}.`;
+  $("#lib-size").textContent = `Library: ${LIB.length.toLocaleString()} books across ${CATS.length} topics.`;
+}
+
+let current = "today";
+function show(view){
+  current = view;
+  for (const v of ["today","explore","saved","settings"]) $("#view-"+v).classList.toggle("hidden", v !== view);
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.view === view));
+  ({today:renderToday, explore:renderExplore, saved:renderSaved, settings:renderSettings})[view]();
+  window.scrollTo(0,0);
+}
+
+/* ---------- events ---------- */
+document.querySelector("nav").addEventListener("click", e => { const b = e.target.closest("button[data-view]"); if (b) show(b.dataset.view); });
+document.addEventListener("click", async e => {
+  const btn = e.target.closest("[data-act]"); if (!btn) return;
+  const card = btn.closest(".card"); const b = BY_ID.get(card.dataset.id); if (!b) return;
+  if (btn.dataset.act === "save"){
+    const i = state.saved.indexOf(b.id);
+    if (i >= 0) state.saved.splice(i,1); else state.saved.push(b.id);
+    save("saved");
+    const on = i < 0;
+    btn.classList.toggle("on", on); btn.innerHTML = on ? ICON_SAVED : ICON_SAVE;
+    toast(on ? "Saved" : "Removed");
+    if (current === "saved" && !on) renderSaved();
+  } else if (btn.dataset.act === "share"){
+    const text = `"${b.i}"\n— from ${b.t} by ${b.a} (${b.y})\n${amazonUrl(b)}`;
+    try{
+      if (navigator.share) { await navigator.share({ title: b.t, text }); return; }
+    }catch(err){ if (err && err.name === "AbortError") return; }
+    try{ await navigator.clipboard.writeText(text); toast("Copied to clipboard"); }catch(err){ toast("Couldn't share here"); }
+  }
+});
+$("#q").addEventListener("input", () => { exploreLimit = 30; renderExplore(); });
+$("#explore-cats").addEventListener("click", e => { const c = e.target.closest("[data-cat]"); if (!c) return; exploreCat = c.dataset.cat; exploreLimit = 30; renderExplore(); });
+$("#explore-more").onclick = () => { exploreLimit += 30; renderExplore(); };
+$("#set-per-day").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  state.perDay = +b.dataset.v; save("perDay");
+  if (state.daily) { state.daily.ids = state.daily.ids.slice(0, Math.max(state.perDay, 1)); save("daily"); }
+  renderSettings();
+});
+$("#set-cats").addEventListener("click", e => {
+  const b = e.target.closest("[data-pick]"); if (!b) return;
+  const c = b.dataset.pick, i = state.cats.indexOf(c);
+  if (i >= 0) state.cats.splice(i,1); else state.cats.push(c);
+  save("cats"); renderSettings();
+});
+$("#reset-seen").onclick = () => { state.seen = []; save("seen"); renderSettings(); toast("Seen history cleared"); };
+
+/* ---------- boot ---------- */
+$("#today-date").textContent = new Date().toLocaleDateString(undefined, { weekday:"long", month:"short", day:"numeric" });
+show("today");
+
+// Load the large library if it has been deployed alongside the page.
+(async () => {
+  try{
+    const r = await fetch(CONFIG.LIBRARY_URL, { cache: "no-cache" });
+    if (!r.ok) return;
+    const big = await r.json();
+    const rows = Array.isArray(big) ? big : big.books;
+    if (Array.isArray(rows) && rows.length){
+      setLibrary([...SEED, ...rows]);
+      if (current !== "today") show(current); else renderSettings();
+    }
+  }catch(e){ /* no big library yet: seed only */ }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F1E7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16140F" media="(prefers-color-scheme: dark)">
+<meta name="description" content="One or two great ideas a day from the world's best books.">
+<title>Mindbound — great ideas from great books</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F1E7; --card:#FFFDF8; --ink:#1E1B16; --muted:#6F675B; --line:#E4DCCB;
+    --accent:#C2502D; --accent-ink:#fff; --chip:#EFE6D4; --shadow:0 1px 2px rgba(40,30,10,.06),0 8px 24px rgba(40,30,10,.07);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme=light]){ --bg:#16140F; --card:#201D17; --ink:#F1EADC; --muted:#A79E8E; --line:#332E25;
+      --accent:#E2774F; --accent-ink:#1a120c; --chip:#2B271F; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); }
+  }
+:root[data-theme=dark]{--bg:#16140F; --card:#201D17; --ink:#F1EADC; --muted:#A79E8E; --line:#332E25;
+      --accent:#E2774F; --accent-ink:#1a120c; --chip:#2B271F; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+  button{font:inherit;color:inherit;cursor:pointer}
+  .wrap{max-width:620px;margin:0 auto;padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
+  header{display:flex;align-items:baseline;justify-content:space-between;padding:8px 2px 18px}
+  .logo{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:28px;letter-spacing:-.5px}
+  .logo span{color:var(--accent)}
+  .date{color:var(--muted);font-size:13px}
+  h2.section{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:20px;margin:6px 2px 14px}
+  .sub{color:var(--muted);font-size:14px;margin:-8px 2px 16px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px 18px;margin-bottom:16px;box-shadow:var(--shadow);animation:rise .35s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){.card{animation:none}}
+  .chip{display:inline-block;background:var(--chip);color:var(--muted);font-size:12px;font-weight:500;padding:4px 10px;border-radius:999px;letter-spacing:.2px}
+  .idea{font-family:Fraunces,Georgia,serif;font-size:19px;line-height:1.55;margin:14px 0 18px;font-weight:400}
+  .ref{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:2px}
+  .ref .title{font-weight:600;font-size:16px}
+  .ref .meta{color:var(--muted);font-size:14px}
+  .actions{display:flex;gap:8px;margin-top:14px;align-items:center}
+  .buy{flex:1 1 0;min-width:0;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600;font-size:15px;padding:12px 16px;border-radius:12px;min-height:46px}
+  .icon-btn{flex:0 0 46px;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:transparent;display:inline-flex;align-items:center;justify-content:center}
+  .icon-btn svg{width:20px;height:20px}
+  .icon-btn.on{background:var(--chip);color:var(--accent)}
+  .more{width:100%;padding:14px;border-radius:14px;border:1.5px dashed var(--line);background:transparent;color:var(--muted);font-weight:500;font-size:15px}
+  .disclose{color:var(--muted);font-size:12px;text-align:center;margin:22px 8px 0;line-height:1.5}
+
+  .search{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;margin-bottom:12px}
+  .cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:none}
+  .cats::-webkit-scrollbar{display:none}
+  .cat{white-space:nowrap;border:1px solid var(--line);background:var(--card);padding:8px 13px;border-radius:999px;font-size:14px}
+  .cat.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .count{color:var(--muted);font-size:13px;margin:0 2px 12px}
+  .empty{color:var(--muted);text-align:center;padding:48px 16px;line-height:1.6}
+
+  .set-row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+  .set-row label{font-weight:600;display:block;margin-bottom:10px}
+  .seg{display:flex;gap:8px}
+  .seg button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:transparent}
+  .seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .pick{display:flex;flex-wrap:wrap;gap:8px}
+  .hint{color:var(--muted);font-size:13px;margin-top:8px}
+  .link-btn{background:none;border:none;color:var(--accent);padding:0;font-weight:500}
+
+  nav{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+  nav .in{display:flex;max-width:620px;width:100%}
+  nav button{flex:1;background:none;border:none;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);font-size:11px;font-weight:500}
+  nav button svg{width:22px;height:22px}
+  nav button.on{color:var(--accent)}
+  .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.show{opacity:1}
+  .hidden{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">Mindbound<span>.</span></div>
+    <div class="date" id="today-date"></div>
+  </header>
+
+  <section id="view-today"></section>
+  <section id="view-explore" class="hidden">
+    <h2 class="section">Explore</h2>
+    <input class="search" id="q" type="search" placeholder="Search books, authors, ideas…" autocomplete="off">
+    <div class="cats" id="explore-cats"></div>
+    <div class="count" id="explore-count"></div>
+    <div id="explore-list"></div>
+    <button class="more hidden" id="explore-more">Show more</button>
+  </section>
+  <section id="view-saved" class="hidden">
+    <h2 class="section">Saved ideas</h2>
+    <div id="saved-list"></div>
+  </section>
+  <section id="view-settings" class="hidden">
+    <h2 class="section">Settings</h2>
+    <div class="set-row">
+      <label>Ideas per day</label>
+      <div class="seg" id="set-per-day">
+        <button data-v="1">One</button><button data-v="2">Two</button>
+      </div>
+    </div>
+    <div class="set-row">
+      <label>Topics you care about</label>
+      <div class="pick" id="set-cats"></div>
+      <div class="hint">Leave all off to get ideas from every topic.</div>
+    </div>
+    <div class="set-row">
+      <label>Your history</label>
+      <div class="hint" id="set-stats"></div>
+      <div style="margin-top:10px"><button class="link-btn" id="reset-seen">Reset seen ideas</button></div>
+    </div>
+    <p class="disclose" id="lib-size"></p>
+  </section>
+
+  <p class="disclose">As an Amazon Associate, Mindbound earns from qualifying purchases. Ideas are short original summaries written to help you decide what to read next.</p>
+</div>
+
+<nav><div class="in">
+  <button data-view="today" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Today</button>
+  <button data-view="explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Explore</button>
+  <button data-view="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Saved</button>
+  <button data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</button>
+</div></nav>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== Config: set your Amazon Associates tracking ID here ===== */
+const CONFIG = {
+  AMAZON_TAG: "728jbb27041-20",          // e.g. "gistapp-20" from affiliate-program.amazon.com
+  AMAZON_DOMAIN: "www.amazon.com",
+  LIBRARY_URL: "ideas.json"          // optional big library built by pipeline/generate_ideas.py
+};
+
+/* Seed library (title, author, year, category, idea). Replaced/extended by ideas.json when present. */
+const SEED = /*__SEED__*/[];
+
+/* ---------- storage (safe) ---------- */
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem("mindbound:"+k); return v==null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem("mindbound:"+k, JSON.stringify(v)); }catch(e){} }
+};
+let state = {
+  perDay: store.get("perDay", 2),
+  cats: store.get("cats", []),
+  saved: store.get("saved", []),          // ids
+  seen: store.get("seen", []),            // ids
+  daily: store.get("daily", null),        // {date, ids:[]}
+};
+const save = k => store.set(k, state[k]);
+
+/* ---------- library ---------- */
+let LIB = [];
+const idOf = b => (b.t + "|" + b.a).toLowerCase();
+function setLibrary(list){
+  const map = new Map();
+  for (const b of list){ if (b && b.t && b.i) map.set(idOf(b), b); }
+  LIB = [...map.values()].map(b => ({...b, id: idOf(b)}));
+  BY_ID = new Map(LIB.map(b => [b.id, b]));
+  CATS = [...new Set(LIB.map(b => b.c).filter(Boolean))].sort();
+}
+let BY_ID = new Map(), CATS = [];
+setLibrary(SEED);
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const todayKey = () => { const d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+function amazonUrl(b){
+  const tag = encodeURIComponent(CONFIG.AMAZON_TAG);
+  if (b.isbn && /^[0-9X]{10}$/.test(b.isbn)) return `https://${CONFIG.AMAZON_DOMAIN}/dp/${b.isbn}?tag=${tag}`;
+  const q = encodeURIComponent(`${b.t} ${b.a.split(/[,&(]/)[0].trim()}`);
+  return `https://${CONFIG.AMAZON_DOMAIN}/s?k=${q}&i=stripbooks&tag=${tag}`;
+}
+function yearLabel(y){ return /^-?\d+$/.test(String(y)) ? String(y) : String(y); }
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("show"),1600); }
+
+const ICON_SAVE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
+const ICON_SAVED = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
+const ICON_SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
+
+function cardHTML(b){
+  const on = state.saved.includes(b.id);
+  return `<article class="card" data-id="${esc(b.id)}">
+    <span class="chip">${esc(b.c || "Ideas")}</span>
+    <p class="idea">${esc(b.i)}</p>
+    <div class="ref">
+      <div class="title">${esc(b.t)}</div>
+      <div class="meta">${esc(b.a)} · ${esc(yearLabel(b.y))}</div>
+    </div>
+    <div class="actions">
+      <a class="buy" href="${esc(amazonUrl(b))}" target="_blank" rel="sponsored noopener">Get the book on Amazon</a>
+      <button class="icon-btn ${on?"on":""}" data-act="save" aria-label="${on?"Unsave":"Save"} idea">${on?ICON_SAVED:ICON_SAVE}</button>
+      <button class="icon-btn" data-act="share" aria-label="Share idea">${ICON_SHARE}</button>
+    </div>
+  </article>`;
+}
+
+/* ---------- picking ---------- */
+function pool(){
+  let p = state.cats.length ? LIB.filter(b => state.cats.includes(b.c)) : LIB;
+  if (!p.length) p = LIB;
+  const seen = new Set(state.seen);
+  let fresh = p.filter(b => !seen.has(b.id));
+  if (!fresh.length){ // everything seen in this pool: start a new cycle
+    const ids = new Set(p.map(b => b.id));
+    state.seen = state.seen.filter(id => !ids.has(id)); save("seen");
+    fresh = p;
+  }
+  return fresh;
+}
+function pickOne(exclude){
+  const p = pool().filter(b => !exclude.includes(b.id));
+  if (!p.length) return null;
+  return p[Math.floor(Math.random() * p.length)];
+}
+function markSeen(id){ if (!state.seen.includes(id)){ state.seen.push(id); save("seen"); } }
+
+function ensureDaily(){
+  const key = todayKey();
+  const valid = state.daily && state.daily.date === key && state.daily.ids.every(id => BY_ID.has(id));
+  if (!valid){
+    const ids = [];
+    for (let n = 0; n < state.perDay; n++){ const b = pickOne(ids); if (b){ ids.push(b.id); markSeen(b.id); } }
+    state.daily = { date: key, ids }; save("daily");
+  }
+  // honour a changed perDay setting
+  while (state.daily.ids.length < state.perDay){ const b = pickOne(state.daily.ids); if(!b) break; state.daily.ids.push(b.id); markSeen(b.id); save("daily"); }
+}
+
+/* ---------- views ---------- */
+function renderToday(){
+  ensureDaily();
+  const shown = state.daily.ids.map(id => BY_ID.get(id)).filter(Boolean);
+  const n = shown.length;
+  $("#view-today").innerHTML =
+    `<h2 class="section">Today's ${n === 1 ? "idea" : "ideas"}</h2>
+     <p class="sub">${n === 1 ? "One great idea" : "Great ideas"} from a book worth knowing — a few sentences, a minute to read.</p>
+     ${shown.map(cardHTML).join("")}
+     <button class="more" id="one-more">Show me another idea</button>`;
+  $("#one-more").onclick = () => {
+    const b = pickOne(state.daily.ids);
+    if (!b) return toast("You've seen them all — nice.");
+    state.daily.ids.push(b.id); markSeen(b.id); save("daily");
+    $("#one-more").insertAdjacentHTML("beforebegin", cardHTML(b));
+    document.querySelector(`.card[data-id="${CSS.escape(b.id)}"]`).scrollIntoView({behavior:"smooth", block:"start"});
+  };
+}
+
+let exploreCat = "All", exploreLimit = 30;
+function renderExplore(){
+  $("#explore-cats").innerHTML = ["All", ...CATS].map(c => `<button class="cat ${c===exploreCat?"on":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+  const q = $("#q").value.trim().toLowerCase();
+  let list = LIB;
+  if (exploreCat !== "All") list = list.filter(b => b.c === exploreCat);
+  if (q) list = list.filter(b => (b.t+" "+b.a+" "+b.i).toLowerCase().includes(q));
+  $("#explore-count").textContent = `${list.length.toLocaleString()} ${list.length===1?"book":"books"}`;
+  $("#explore-list").innerHTML = list.length ? list.slice(0, exploreLimit).map(cardHTML).join("") : `<div class="empty">No books match that yet.</div>`;
+  $("#explore-more").classList.toggle("hidden", list.length <= exploreLimit);
+}
+function renderSaved(){
+  const list = state.saved.map(id => BY_ID.get(id)).filter(Boolean).reverse();
+  $("#saved-list").innerHTML = list.length ? list.map(cardHTML).join("") :
+    `<div class="empty">Nothing saved yet.<br>Tap the bookmark on any idea to keep it here.</div>`;
+}
+function renderSettings(){
+  document.querySelectorAll("#set-per-day button").forEach(b => b.classList.toggle("on", +b.dataset.v === state.perDay));
+  $("#set-cats").innerHTML = CATS.map(c => `<button class="cat ${state.cats.includes(c)?"on":""}" data-pick="${esc(c)}">${esc(c)}</button>`).join("");
+  $("#set-stats").textContent = `You've seen ${state.seen.length.toLocaleString()} ideas and saved ${state.saved.length.toLocaleString()}.`;
+  $("#lib-size").textContent = `Library: ${LIB.length.toLocaleString()} books across ${CATS.length} topics.`;
+}
+
+let current = "today";
+function show(view){
+  current = view;
+  for (const v of ["today","explore","saved","settings"]) $("#view-"+v).classList.toggle("hidden", v !== view);
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.view === view));
+  ({today:renderToday, explore:renderExplore, saved:renderSaved, settings:renderSettings})[view]();
+  window.scrollTo(0,0);
+}
+
+/* ---------- events ---------- */
+document.querySelector("nav").addEventListener("click", e => { const b = e.target.closest("button[data-view]"); if (b) show(b.dataset.view); });
+document.addEventListener("click", async e => {
+  const btn = e.target.closest("[data-act]"); if (!btn) return;
+  const card = btn.closest(".card"); const b = BY_ID.get(card.dataset.id); if (!b) return;
+  if (btn.dataset.act === "save"){
+    const i = state.saved.indexOf(b.id);
+    if (i >= 0) state.saved.splice(i,1); else state.saved.push(b.id);
+    save("saved");
+    const on = i < 0;
+    btn.classList.toggle("on", on); btn.innerHTML = on ? ICON_SAVED : ICON_SAVE;
+    toast(on ? "Saved" : "Removed");
+    if (current === "saved" && !on) renderSaved();
+  } else if (btn.dataset.act === "share"){
+    const text = `"${b.i}"\n— from ${b.t} by ${b.a} (${b.y})\n${amazonUrl(b)}`;
+    try{
+      if (navigator.share) { await navigator.share({ title: b.t, text }); return; }
+    }catch(err){ if (err && err.name === "AbortError") return; }
+    try{ await navigator.clipboard.writeText(text); toast("Copied to clipboard"); }catch(err){ toast("Couldn't share here"); }
+  }
+});
+$("#q").addEventListener("input", () => { exploreLimit = 30; renderExplore(); });
+$("#explore-cats").addEventListener("click", e => { const c = e.target.closest("[data-cat]"); if (!c) return; exploreCat = c.dataset.cat; exploreLimit = 30; renderExplore(); });
+$("#explore-more").onclick = () => { exploreLimit += 30; renderExplore(); };
+$("#set-per-day").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  state.perDay = +b.dataset.v; save("perDay");
+  if (state.daily) { state.daily.ids = state.daily.ids.slice(0, Math.max(state.perDay, 1)); save("daily"); }
+  renderSettings();
+});
+$("#set-cats").addEventListener("click", e => {
+  const b = e.target.closest("[data-pick]"); if (!b) return;
+  const c = b.dataset.pick, i = state.cats.indexOf(c);
+  if (i >= 0) state.cats.splice(i,1); else state.cats.push(c);
+  save("cats"); renderSettings();
+});
+$("#reset-seen").onclick = () => { state.seen = []; save("seen"); renderSettings(); toast("Seen history cleared"); };
+
+/* ---------- boot ---------- */
+$("#today-date").textContent = new Date().toLocaleDateString(undefined, { weekday:"long", month:"short", day:"numeric" });
+show("today");
+
+// Load the large library if it has been deployed alongside the page.
+(async () => {
+  try{
+    const r = await fetch(CONFIG.LIBRARY_URL, { cache: "no-cache" });
+    if (!r.ok) return;
+    const big = await r.json();
+    const rows = Array.isArray(big) ? big : big.books;
+    if (Array.isArray(rows) && rows.length){
+      setLibrary([...SEED, ...rows]);
+      if (current !== "today") show(current); else renderSettings();
+    }
+  }catch(e){ /* no big library yet: seed only */ }
+})();
+</script>
+</body>
+</html>
