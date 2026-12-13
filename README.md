@@ -27,4 +27,4 @@ The model skips any book it doesn't actually know, and the collector throws out 
 or containing long quotations, so the library stays accurate and original. Spot-check a sample before launch.
 
 ## 3. Deploy
-GitHub Pages serves the `docs/` folder on `main`: https://jbecher728.github.io/MindBound/. Run `python3 build.py`, commit and push; `index.html` and `ideas.json` must sit side by side in `docs/`.
+GitHub Pages serves the `docs/` folder on `main`: https://harborapps.github.io/MindBound/. Run `python3 build.py`, commit and push; `index.html` and `ideas.json` must sit side by side in `docs/`.
