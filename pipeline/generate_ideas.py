@@ -17,6 +17,12 @@ Usage:
   python pipeline/generate_ideas.py catalog --target 30000
   python pipeline/generate_ideas.py submit            # prints batch id(s)
   python pipeline/generate_ideas.py collect           # run again until all batches end
+
+From a copy you own (for books the model doesn't know well enough and skips):
+  pip install anthropic docling
+  python pipeline/generate_ideas.py from-file book.pdf --title "..." --author "..." --year 1999 [--isbn 0123456789]
+  Docling reads the PDF, EPUB, DOCX or HTML on your computer (scanned PDFs too, with OCR);
+  only the extracted text goes to Claude, which writes one original idea, no quotations.
 """
 import argparse, json, pathlib, re, sys, time
 
@@ -185,13 +191,96 @@ def collect():
     print(f"Kept {kept}, skipped {skipped}. Library now {len(out)} books -> {OUT}")
 
 
+# ---------- from a copy you own (Docling) ----------
+FILE_SYSTEM = SYSTEM.replace(
+    "If you are not confident you know this specific book's actual content, return {\"skip\": true}.\nNever invent content.",
+    "You are given the book's text. Base the idea only on that text. If the text is too short or garbled to tell\n"
+    "what the book is about, return {\"skip\": true}. Never invent content.")
+MAX_CHARS = 500_000  # about 125k tokens; longer books are sampled evenly from start to end
+
+
+def _epub_html_files(path: pathlib.Path, tmp: pathlib.Path) -> list[pathlib.Path]:
+    """EPUB is a zip of XHTML chapters; return them in reading (spine) order."""
+    import zipfile, xml.etree.ElementTree as ET
+    z = zipfile.ZipFile(path)
+    opf_path = ET.fromstring(z.read("META-INF/container.xml")).find(".//{*}rootfile").get("full-path")
+    opf = ET.fromstring(z.read(opf_path))
+    base = opf_path.rsplit("/", 1)[0] + "/" if "/" in opf_path else ""
+    items = {i.get("id"): i.get("href") for i in opf.iter() if i.tag.endswith("item")}
+    out = []
+    for n, ref in enumerate(r for r in opf.iter() if r.tag.endswith("itemref")):
+        href = items.get(ref.get("idref"))
+        if not href or not href.lower().endswith((".xhtml", ".html", ".htm")):
+            continue
+        f = tmp / f"{n:04d}.html"
+        f.write_bytes(z.read(base + href))
+        out.append(f)
+    return out
+
+
+def book_text(path: pathlib.Path) -> str:
+    """Plain text of a book file, read locally with Docling."""
+    import tempfile
+    from docling.document_converter import DocumentConverter
+    conv = DocumentConverter()
+    if path.suffix.lower() == ".epub":
+        with tempfile.TemporaryDirectory() as d:
+            parts = _epub_html_files(path, pathlib.Path(d))
+            return "\n\n".join(conv.convert(str(f)).document.export_to_markdown() for f in parts)
+    return conv.convert(str(path)).document.export_to_markdown()
+
+
+def _sample(text: str, limit: int = MAX_CHARS) -> str:
+    if len(text) <= limit:
+        return text
+    n = 20
+    step, size = len(text) // n, limit // n
+    return "\n[...]\n".join(text[i * step:i * step + size] for i in range(n))
+
+
+def from_file(path: str, title: str, author: str, year: str, isbn: str | None, model: str, dry_run: bool):
+    import anthropic, hashlib
+    p = pathlib.Path(path)
+    text = book_text(p)
+    if len(text) < 2000:
+        sys.exit(f"Only {len(text)} characters came out of {p.name}; is it the right file?")
+    msg = anthropic.Anthropic().messages.create(
+        model=model, max_tokens=400, system=FILE_SYSTEM,
+        messages=[{"role": "user", "content": f'Book: "{title}" by {author} (first published {year}).\n\n<book_text>\n{_sample(text)}\n</book_text>'}])
+    parsed = parse_result("".join(c.text for c in msg.content if c.type == "text"))
+    if not parsed:
+        sys.exit("Skipped: the model couldn't write a valid idea from this file (too short, unclear, or over 4 sentences).")
+    idea, cat = parsed
+    row = {"t": title, "a": author, "y": str(year), "c": cat, "i": idea}
+    if isbn: row["isbn"] = isbn
+    print(json.dumps(row, ensure_ascii=False, indent=1))
+    if dry_run:
+        return
+    key = "file:" + hashlib.sha1(f"{title}|{author}".lower().encode()).hexdigest()[:16]
+    keys_file = OUT.with_suffix(".keys")
+    have = set(keys_file.read_text().splitlines()) if keys_file.exists() else set()
+    if key in have:
+        sys.exit("This book is already in app/ideas.json.")
+    out = json.loads(OUT.read_text()) if OUT.exists() else []
+    out.append(row); have.add(key)
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
+    keys_file.write_text("\n".join(sorted(have)))
+    print(f"Added. Library now {len(out)} books. Run python3 build.py to publish.")
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     sp = p.add_subparsers(dest="cmd", required=True)
     c = sp.add_parser("catalog"); c.add_argument("--target", type=int, default=30000); c.add_argument("--per-subject", type=int, default=1500)
     s = sp.add_parser("submit"); s.add_argument("--model", default="claude-haiku-5-5"); s.add_argument("--chunk", type=int, default=10000)
     sp.add_parser("collect")
+    f = sp.add_parser("from-file", help="write an idea from a book file you own (read locally with Docling)")
+    f.add_argument("path"); f.add_argument("--title", required=True); f.add_argument("--author", required=True)
+    f.add_argument("--year", required=True); f.add_argument("--isbn"); f.add_argument("--model", default="claude-sonnet-5-5")
+    f.add_argument("--dry-run", action="store_true", help="print the idea without saving it")
     a = p.parse_args()
     {"catalog": lambda: catalog(a.target, a.per_subject),
      "submit": lambda: submit(a.model, a.chunk),
-     "collect": collect}[a.cmd]()
+     "collect": collect,
+     "from-file": lambda: from_file(a.path, a.title, a.author, a.year, a.isbn, a.model, a.dry_run)}[a.cmd]()

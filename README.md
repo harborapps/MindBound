@@ -26,5 +26,13 @@ python3 build.py                                           # copies ideas.json i
 The model skips any book it doesn't actually know, and the collector throws out anything over 4 sentences
 or containing long quotations, so the library stays accurate and original. Spot-check a sample before launch.
 
+### Books the model doesn't know
+The batch step skips any book the model isn't sure about. For those, use a copy you own:
+```bash
+pip install anthropic docling
+python pipeline/generate_ideas.py from-file book.pdf --title "..." --author "..." --year 1999 --dry-run
+```
+[Docling](https://github.com/docling-project/docling) reads the PDF, EPUB, DOCX or HTML on your own computer (scanned PDFs too, with OCR). Only the extracted text goes to Claude, which writes one idea in its own words with the same rules (4 sentences max, no quotations). Drop `--dry-run` to add it to `app/ideas.json`. The book file itself never goes in this repo.
+
 ## 3. Deploy
 GitHub Pages serves the `docs/` folder on `main`: https://harborapps.github.io/MindBound/. Run `python3 build.py`, commit and push; `index.html` and `ideas.json` must sit side by side in `docs/`.
